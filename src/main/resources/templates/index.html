@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeDatorie | Street Vibe</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Bungee+Inline&family=Syncopate:wght@700&family=Outfit:wght@300;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --neon-pink: #ff007a;
+            --neon-green: #ccff00;
+            --neon-blue: #00f0ff;
+            --bg-black: #050505;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* HEADER ARANJAT UNU SUB ALTUL */
+        .header-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        /* Logo Liber (Fără hexagon) */
+        .logo-free {
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px var(--neon-green));
+            margin-bottom: 20px;
+            transition: 0.4s;
+        }
+
+        .logo-free:hover {
+            transform: scale(1.1) rotate(5deg);
+            filter: drop-shadow(0 0 25px var(--neon-pink));
+        }
+
+        /* Titlu Graffiti Sub Logo */
+        .brand-graffiti {
+            font-family: 'Permanent Marker', cursive;
+            font-size: clamp(4rem, 15vw, 10rem);
+            line-height: 1;
+            margin: 0;
+            color: white;
+            text-shadow:
+                    4px 4px 0px var(--neon-pink),
+                    -3px -3px 0px var(--neon-blue);
+            letter-spacing: -2px;
+        }
+
+        /* Subtitlu Sub Titlu */
+        .brand-subtitle {
+            font-family: 'Bungee Inline', cursive;
+            font-size: clamp(1rem, 3vw, 1.8rem);
+            color: var(--neon-green);
+            margin-top: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Navigație curată */
+        .nav-street {
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 0;
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .nav-street a {
+            color: white;
+            text-decoration: none;
+            font-family: 'Syncopate';
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .nav-street a:hover {
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        /* Tabel (Rămâne la fel) */
+        .table-wrap {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid #333;
+            padding: 20px;
+            margin: 50px auto;
+            max-width: 1000px;
+        }
+
+        .price-text {
+            color: var(--neon-green);
+            font-weight: 900;
+        }
+
+        /* Carduri Crew (Rămâne la fel) */
+        .crew-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin: 50px auto 100px;
+            max-width: 1100px;
+        }
+
+        .crew-card {
+            background: #111;
+            padding: 30px 10px;
+            text-align: center;
+            border-bottom: 3px solid var(--neon-blue);
+            transition: 0.3s;
+        }
+
+        .crew-card:hover {
+            background: var(--neon-blue);
+            color: black;
+            transform: translateY(-5px);
+        }
+
+        .crew-name {
+            font-family: 'Permanent Marker';
+            font-size: 1.2rem;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .crew-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-street { flex-wrap: wrap; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div class="container">
+    <header class="header-stack">
+        <img th:src="@{/images/logo.jpg}" src="/images/logo.jpg" class="logo-free" alt="LOGO">
+
+        <h1 class="brand-graffiti">PeDatorie</h1>
+
+        <div class="brand-subtitle">Street Culture Revolution</div>
+
+    </header>
+
+    <div class="table-wrap">
+        <table class="table table-dark table-hover text-center align-middle">
+            <thead style="font-family: 'Syncopate'; font-size: 0.7rem; color: var(--neon-pink);">
+            <tr>
+                <th>#ID</th>
+                <th>ARTICOL</th>
+                <th>DESCRIERE</th>
+                <th>PRET</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p:${products}">
+                <td th:text="${'#'+p.idProducts}" style="opacity: 0.4;"></td>
+                <td th:text="${p.nume}" class="fw-bold"></td>
+                <td th:text="${p.descriere}" class="text-white-50 small"></td>
+                <td th:text="${p.pretStandard + ' RON'}" class="price-text"></td>
+            </tr>
+            <tr th:if="${products == null}">
+                <td>#001</td>
+                <td class="fw-bold">VANDAL HOODIE</td>
+                <td class="text-white-50 small">Premium cotton, oversized fit.</td>
+                <td class="price-text">249 RON</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3 class="text-center" style="font-family: 'Syncopate'; color: var(--neon-pink);">THE_CREW</h3>
+    <div class="crew-grid">
+        <div class="crew-card">
+            <span style="font-size: 0.7rem; text-transform: uppercase;">Spring Security And Implementation Architecture</span>
+            <span class="crew-name">TANASOIU BOGDAN</span>
+        </div>
+        <div class="crew-card">
+            <span style="font-size: 0.7rem; text-transform: uppercase;">Docker containerization</span>
+            <span class="crew-name">TACHE ADRIAN</span>
+        </div>
+        <div class="crew-card">
+            <span style="font-size: 0.7rem; text-transform: uppercase;">Implementing CRUD methods</span>
+            <span class="crew-name">VASILE MADALINA</span>
+        </div>
+        <div class="crew-card">
+            <span style="font-size: 0.7rem; text-transform: uppercase;">REST Client Testing</span>
+            <span class="crew-name">PETRE ANTONIA</span>
+        </div>
+        <div class="crew-card">
+            <span style="font-size: 0.7rem; text-transform: uppercase;">Cloud deployment and database design</span>
+            <span class="crew-name">UGLEA NICOLAE</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let dots = [];
+
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Dot {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.vX = (Math.random() - 0.5) * 0.5;
+            this.vY = (Math.random() - 0.5) * 0.5;
+            this.size = Math.random() * 2;
+        }
+        update() {
+            this.x += this.vX; this.y += this.vY;
+            if(this.x < 0 || this.x > canvas.width) this.vX *= -1;
+            if(this.y < 0 || this.y > canvas.height) this.vY *= -1;
+        }
+        draw() {
+            ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+            ctx.fill();
+        }
+    }
+
+    for(let i=0; i<60; i++) dots.push(new Dot());
+
+    function anim() {
+        ctx.clearRect(0,0, canvas.width, canvas.height);
+        dots.forEach(d => { d.update(); d.draw(); });
+        requestAnimationFrame(anim);
+    }
+    anim();
+</script>
+
+</body>
+</html>

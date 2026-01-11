@@ -1,0 +1,25 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    environment:
+      MYSQL_DATABASE: magazin_haine
+      MYSQL_ROOT_PASSWORD: parola_ta_aici
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql # Persistent storage (cite: 463, 465)
+
+  app:
+    build: .
+    container_name: magazin_app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/magazin_haine
+      SPRING_DATASOURCE_PASSWORD: parola_ta_aici
+
+volumes:
+  db_data:
